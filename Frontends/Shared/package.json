@@ -1,0 +1,30 @@
+{
+    "name": "@ddd-architecture/shared",
+    "version": "0.1.0",
+    "type": "module",
+    "private": true,
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+        ".": {
+            "import": "./dist/index.js",
+            "types": "./dist/index.d.ts"
+        },
+        "./stores": {
+            "import": "./dist/stores/index.js",
+            "types": "./dist/stores/index.d.ts"
+        }
+    },
+    "scripts": {
+        "build": "tsc",
+        "watch": "tsc --watch",
+        "clean": "rm -rf dist"
+    },
+    "dependencies": {
+        "svelte": "^5.0.0"
+    },
+    "devDependencies": {
+        "@tsconfig/svelte": "^5.0.4",
+        "typescript": "^5.5.0"
+    }
+}

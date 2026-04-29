@@ -1,0 +1,36 @@
+### DDDArchitecture API Tests
+### Base URL
+@baseUrl = http://localhost:5000
+@authToken = your_jwt_token_here
+
+### Health Check - No authentication required
+GET {{baseUrl}}/health
+
+### Alive Check - No authentication required
+GET {{baseUrl}}/alive
+
+### Get All Books - Requires "bookshelf:read" scope
+GET {{baseUrl}}/api/bookshelf
+Authorization: Bearer {{authToken}}
+
+### Get All Books (without authentication - should return 401)
+GET {{baseUrl}}/api/bookshelf
+
+###############################################################################
+# Keycloak Token Acquisition (for testing)
+###############################################################################
+
+### Get Access Token from Keycloak (adjust credentials as needed)
+# @name getToken
+POST http://localhost:8080/realms/dddarchitecture/protocol/openid-connect/token
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=password
+&client_id=bookshelf-api
+&client_secret=your_client_secret
+&username=testuser
+&password=testpassword
+&scope=bookshelf:read
+
+### Extract token from response
+@authToken = {{getToken.response.body.access_token}}

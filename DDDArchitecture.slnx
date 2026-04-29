@@ -1,0 +1,17 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Folder Name="/FeatureSlices/">
+    <Project Path="FeatureSlices/Bookshelf/Bookshelf.csproj" />
+    <Project Path="FeatureSlices/Bookshelf.Tests/Bookshelf.Tests.csproj" />
+  </Folder>
+  <Project Path="DDDArchitecture.AppHost/DDDArchitecture.AppHost.csproj">
+    <BuildType Project="?" />
+    <Platform Project="?" />
+    <Build Project="false" />
+  </Project>
+  <Project Path="DDDArchitecture.Host/DDDArchitecture.Host.csproj" />
+</Solution>

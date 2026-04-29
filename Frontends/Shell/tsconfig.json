@@ -1,0 +1,41 @@
+{
+    "extends": "@tsconfig/svelte/tsconfig.json",
+    "compilerOptions": {
+        "target": "ES2022",
+        "module": "ESNext",
+        "moduleResolution": "bundler",
+        "resolveJsonModule": true,
+        "allowJs": true,
+        "checkJs": true,
+        "strict": true,
+        "skipLibCheck": true,
+        "isolatedModules": true,
+        "esModuleInterop": true,
+        "noUnusedLocals": true,
+        "noUnusedParameters": true,
+        "noImplicitReturns": true,
+        "baseUrl": ".",
+        "paths": {
+            "$lib/*": [
+                "./src/lib/*"
+            ],
+            "$components/*": [
+                "./src/components/*"
+            ],
+            "$stores/*": [
+                "./src/stores/*"
+            ],
+            "$styles/*": [
+                "./src/styles/*"
+            ]
+        }
+    },
+    "include": [
+        "src/**/*.ts",
+        "src/**/*.svelte"
+    ],
+    "exclude": [
+        "node_modules",
+        "dist"
+    ]
+}

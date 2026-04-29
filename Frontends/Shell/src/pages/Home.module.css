@@ -1,0 +1,37 @@
+.home {
+    padding: 2rem 0;
+}
+
+.home h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: var(--wa-color-primary, #3b82f6);
+}
+
+.home>p {
+    font-size: 1.125rem;
+    color: var(--wa-color-text-secondary, #6b7280);
+    margin-bottom: 3rem;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.features wa-card {
+    padding: 1.5rem;
+}
+
+.features h2 {
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+    font-size: 1.5rem;
+}
+
+.features p {
+    color: var(--wa-color-text-secondary, #6b7280);
+    line-height: 1.6;
+}
