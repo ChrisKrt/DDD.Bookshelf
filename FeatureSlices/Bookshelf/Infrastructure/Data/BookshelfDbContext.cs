@@ -13,9 +13,8 @@ public class BookshelfDbContext : DbContext
     {
     }
 
-    // DbSets will be added here as entities are created
-    // Example: public DbSet<Book> Books => Set<Book>();
-    // Example: public DbSet<Author> Authors => Set<Author>();
+    public DbSet<Core.BookshelfAggregate.Bookshelf> Bookshelves => Set<Core.BookshelfAggregate.Bookshelf>();
+    public DbSet<Core.BookshelfAggregate.Book> Books => Set<Core.BookshelfAggregate.Book>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

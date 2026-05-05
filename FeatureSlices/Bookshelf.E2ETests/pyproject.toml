@@ -1,0 +1,3 @@
+[tool.pytest.ini_options]
+testpaths = ["step_defs"]
+bdd_features_base_dir = "features"

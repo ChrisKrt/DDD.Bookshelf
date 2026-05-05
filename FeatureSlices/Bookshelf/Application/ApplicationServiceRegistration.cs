@@ -1,5 +1,7 @@
 namespace Bookshelf.Application;
 
+using Bookshelf.Application.Commands.AddBook;
+using Bookshelf.Application.Commands.CreateBookshelf;
 using Microsoft.Extensions.DependencyInjection;
 
 /// <summary>
@@ -10,10 +12,8 @@ public static class ApplicationServiceRegistration
 {
     public static IServiceCollection AddApplication(this IServiceCollection services)
     {
-        // Register handlers (CQRS without MediatR) as they are added
-        // Example: services.AddScoped<CreateBookHandler>();
-        // Example: services.AddScoped<UpdateBookHandler>();
-        // Example: services.AddScoped<GetBooksHandler>();
+        services.AddScoped<CreateBookshelfHandler>();
+        services.AddScoped<AddBookHandler>();
 
         return services;
     }

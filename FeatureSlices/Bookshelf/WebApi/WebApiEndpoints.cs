@@ -1,5 +1,6 @@
 namespace Bookshelf.WebApi;
 
+using Bookshelf.WebApi.Endpoints;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.Hosting;
 
@@ -32,9 +33,8 @@ public static class WebApiEndpoints
         app.UseAuthentication();
         app.UseAuthorization();
 
-        // Map API endpoints as they are created
-        // Example: app.MapBookEndpoints();
-        // Example: app.MapAuthorEndpoints();
+        // Map Bookshelf API endpoints
+        app.MapBookshelfEndpoints();
 
         return app;
     }

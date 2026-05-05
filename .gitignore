@@ -246,3 +246,11 @@ typings/
 
 
 # End of https://www.gitignore.io/api/node,macos
+
+# Python E2E tests
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+**/.pytest_cache/
+**/venv/
+**/.venv/

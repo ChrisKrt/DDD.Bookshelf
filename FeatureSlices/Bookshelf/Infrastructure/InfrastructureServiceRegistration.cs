@@ -1,8 +1,10 @@
 namespace Bookshelf.Infrastructure;
 
+using Bookshelf.Application.Ports;
+using Bookshelf.Infrastructure.Data;
+using Bookshelf.Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
-using Bookshelf.Infrastructure.Data;
 
 /// <summary>
 /// Service registration for Infrastructure layer.
@@ -22,13 +24,8 @@ public static class InfrastructureServiceRegistration
             services.AddDbContext<BookshelfDbContext>(configureDbContext);
         }
 
-        // Register repository implementations (adapters implementing ports) as they are added
-        // Example: services.AddScoped<IBookRepository, BookRepository>();
-        // Example: services.AddScoped<IAuthorRepository, AuthorRepository>();
-
-        // Additional infrastructure services would be registered here
-        // Example: services.AddScoped<IEmailService, EmailService>();
-        // Example: services.AddScoped<IStorageService, BlobStorageService>();
+        // Register repository implementations (adapters implementing ports)
+        services.AddScoped<IBookshelfRepository, BookshelfRepository>();
 
         return services;
     }
