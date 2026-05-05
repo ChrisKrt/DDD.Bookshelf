@@ -137,4 +137,4 @@ Aspects you must follow in your implementation:
   
 
 # Workflow
-- We have an agile workflow. You can find the Product Backlog in the PRD document (Docs/PRD/04_product-backlog.md). Each item in the backlog is a user story that follows the format: "As <role>, I want <functionality> so that <advantage>".
+- We have an agile workflow. You will get ONE user story at a time, which you will implement end to end (backend and frontend). You will start with to write e2e tests based on the acceptance criteria (Gherkin syntax) for the user story. The You will start with the frontend implemention. (UI First, Contratc First, Interface driven development). Then You will write the API contract (OpenAPI/Swagger) first, which will be used for both the frontend and backend implementation. Then you will implement the backend logic, following the architecture and design principles outlined above. After the implementation, you will run the e2e tests to verify that the user story is implemented correctly and meets the acceptance criteria. Finally, you will create a pull request for code review and merging into the main branch.
