@@ -1,0 +1,3 @@
+# Scope {#section-scope}
+
+This application is for endusers which have a collection of PDF documents. Those user may private individuals, students, researchers, companies, ... The application should allow them to easily find relevant information in their documents. The application should be able to extract text from PDF documents and provide a search functionality that allows users to find specific information within their documents. The application should also provide a user-friendly interface that allows users to easily navigate through their documents and find the information they need.

@@ -1,3 +1,7 @@
+
+This application is for endusers which have a collection of PDF documents. Those user may private individuals, students, researchers, companies, ... The application should allow them to easily find relevant information in their documents. The application should be able to extract text from PDF documents and provide a search functionality that allows users to find specific information within their documents. The application should also provide a user-friendly interface that allows users to easily navigate through their documents and find the information they need.
+
+Aspects you must follow in your implementation:
 - We strongly use Domain Driven Design
 - We Use REST, where each Aggregate Root is a resource.
 - Each UserStory/Action in REST is e.g. POST /bookshelf/{id}/add-book, which is a command to the domain.
@@ -74,10 +78,37 @@
           - Notes
           - Citations
         - The feature slices communicate with each other through events.They get composed in the Host Project.
+- Architectur Decision Records can be found in the Docs/ADR folder. In short:
+    - ADR-001: Server-Based Architecture with Backend APIs
+    - ADR-002: Progressive Web App (PWA)
+    - ADR-003: Client-Side Rendering with Modern Web Platform Features
+    - ADR-004: Frontend State Management and Synchronization Strategy
+    - ADR-005: Accessibility as a First-Class Concern
+    - ADR-006: Claim and Scope-Based Access Control with OpenID Connect
+    - ADR-007: Direct File Access with OpenID Connect and Cloud Storage (SUPERSEDED)
+    - ADR-008: Domain-Driven Design with Clean Architecture
+    - ADR-009: Build Tool Using Vite
+    - ADR-010: WebAwesome UI Component Library for GUI
+    - ADR-011: Light and Dark Mode Support
+    - ADR-012: CQRS with Direct Handler Invocation (No MediatR)
+    - ADR-013: Feature Flag Support
+    - ADR-014: Configuration via Environment Variables (12-Factor Principle)
+    - ADR-015: English and German Language Support (GUI Only)
+    - ADR-016: Application Versioning with Semantic Versioning 2.0
+    - ADR-017: Vertical Slices / Feature Slices Architecture
+    - ADR-018: Pattern Language
+    - ADR-019: Ports and Adapters Architecture
+    - ADR-020: Over The Air Updates with Backup and Configuration Preservation
+    - ADR-021: Responsive Design for Mobile and Tablet Devices (Mobile First)
+    - ADR-022: Plugin System
+    - ADR-023: Multitab Broadcasting
+    - ADR-024: REST with HATEOAS
+- You can find the Design System in Docs\DS\DESIGN.md und den Dark Mode Docs\DS\DESIGN.dark.md
+- The Requirements are written as User Stories in the Product Backlog (Docs/PRD/04_product-backlog.md). Each User Story follows the format: "As <role>, I want <functionality> so that <advantage>". Each User Story has Acceptance Criteria, which are written in Gherkin syntax and can be found in the AC folder (e.g., AC/AC-1.1.1.feature).
 
 
 # Implementation Details
-- We use Postges.
+- We use Postgres.
 - We use Docker for containerization, and Docker Compose for orchestrating the application and its dependencies (e.g., database, Keycloak).
 - We use Document Database (with postgres extension).
 - We use python for BDD E2E tests with pytest and pytest-bdd. (vision for the future, not implemented yet)
@@ -90,9 +121,20 @@
 - We use conventional commits and semantic versioning for commit messages and versioning.
 - We use centralized package management (c#/nuget)
 - We use Podman, instead of Docker, for containerization in development.
+- We use Guard Clauses for validating input and enforcing invariants in the domain layer.
+- We use FluentValidation.
+- We use ResultType pattern for error handling in the application layer, which allows us to return either a successful result or an error without throwing exceptions. (Railway Oriented Programming)
+- Application services are CQRS handlers and orchestrate the use cases. They are implemented in the Application layer and are called by the Web API layer.
+- Domain services are used for domain logic that does not naturally fit within an entity or value object.
+- We use openAPI/Swagger for API documentation and client generation. (YAML files for API spec are in the WebApi layer of each feature slice)
+
 
 # Existing Feature Slices
 - Bookshelf (template feature slice with clean architecture, ready for implementation)
   - Bookshelf/ - C# backend (Core, Application, Infrastructure, WebApi)
   - Bookshelf.Gui/ - TypeScript frontend (Svelte microfrontend)
   - Bookshelf.Tests/ - Backend tests
+  
+
+# Workflow
+- We have an agile workflow. You can find the Product Backlog in the PRD document (Docs/PRD/04_product-backlog.md). Each item in the backlog is a user story that follows the format: "As <role>, I want <functionality> so that <advantage>".
